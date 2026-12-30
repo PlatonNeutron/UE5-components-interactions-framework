@@ -21,7 +21,11 @@ public class ComponentsInteractFW : ModuleRules
 			"Slate"
 		});
 
-		PrivateDependencyModuleNames.AddRange(new string[] { });
+		PrivateDependencyModuleNames.AddRange(new string[]
+		{
+			"Slate",
+			"SlateCore"
+		});
 
 		PublicIncludePaths.AddRange(new string[] {
 			"ComponentsInteractFW",
