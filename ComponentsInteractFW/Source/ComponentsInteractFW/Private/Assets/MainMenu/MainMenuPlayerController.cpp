@@ -6,15 +6,15 @@ void AMainMenuPlayerController::BeginPlay()
 {
 	Super::BeginPlay();
 
+	bShowMouseCursor = true;
+
+	MainMenuWidget = CreateWidget<UUserWidget>(this, MainMenuWidgetClass);
+
+	MainMenuWidget->AddToViewport();
+
 	FInputModeUIOnly InputMode;
 	InputMode.SetWidgetToFocus(MainMenuWidget->TakeWidget());
 	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
 
 	SetInputMode(InputMode);
-	
-	bShowMouseCursor = true;
-
-	MainMenuWidget = CreateWidget<UUserWidget>(this, MainMenuWidgetClass);
-	
-	MainMenuWidget->AddToViewport();
 }
