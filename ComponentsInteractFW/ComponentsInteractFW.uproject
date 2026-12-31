@@ -28,11 +28,8 @@
 			"Enabled": true
 		},
 		{
-			"Name": "VisualStudioTools",
-			"Enabled": false,
-			"SupportedTargetPlatforms": [
-				"Win64"
-			]
+			"Name": "SimpleAbilitySystem",
+			"Enabled": true
 		}
 	]
 }

@@ -14,6 +14,8 @@ public class ComponentsInteractFW : ModuleRules
 			"Engine",
 			"InputCore",
 			"EnhancedInput",
+			"GameplayTags",
+			"SimpleAbilitySystem",
 			"AIModule",
 			"StateTreeModule",
 			"GameplayStateTreeModule",

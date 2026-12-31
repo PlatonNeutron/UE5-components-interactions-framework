@@ -1,0 +1,12 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Simple Ability System",
+	"Description": "Attributs et capacites indexes par Gameplay Tags",
+	"Category": "Gameplay",
+	"CanContainContent": false,
+	"Modules": [
+		{ "Name": "SimpleAbilitySystem", "Type": "Runtime", "LoadingPhase": "Default" }
+	]
+}
