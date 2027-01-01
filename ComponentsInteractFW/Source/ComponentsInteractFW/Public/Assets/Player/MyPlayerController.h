@@ -5,13 +5,13 @@
 #include "GameplayTagContainer.h"
 #include "MyPlayerController.generated.h"
 
-
 class UGoldHUDWidget;
 class UInteractionHUDWidget;
 class UGoldComponent;
 class UInputAction;
 class UInputMappingContext;
 class USimpleAbilitySystemComponent;
+class UGameHUDWidget;
 
 UCLASS()
 class COMPONENTSINTERACTFW_API AMyPlayerController : public APlayerController
@@ -45,6 +45,11 @@ protected:
 	TObjectPtr<UGoldHUDWidget> GoldHUDWidget;
 	UPROPERTY()
 	TObjectPtr<UInteractionHUDWidget> InteractionHUDWidget;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "HUD")
+	TSubclassOf<UGameHUDWidget> GameHUDWidgetClass;
+	UPROPERTY()
+	TObjectPtr<UGameHUDWidget> GameHUDWidget;
 	
 	//Abilities
 	UPROPERTY(EditDefaultsOnly, Category = "Input", meta = (Categories = "Ability"))

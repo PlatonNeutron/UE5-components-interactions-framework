@@ -14,6 +14,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
+#include "Assets/Player/UI/AttributeHUDWidget.h"
 
 // System
 // Initialising and Handling everything the PlayerController needs at the beginning of the game
@@ -45,6 +46,12 @@ void AMyPlayerController::BeginPlay()
         InteractionHUDWidget->AddToViewport();
     }
     
+    if (GameHUDWidgetClass)
+    {
+        GameHUDWidget = CreateWidget<UGameHUDWidget>(this, GameHUDWidgetClass);
+        GameHUDWidget->AddToViewport();
+    }
+    
     // Create the delegate for the changement of pawn 
     OnPossessedPawnChanged.AddUniqueDynamic(this, &AMyPlayerController::HandlePawnChanged);
 
@@ -59,6 +66,13 @@ void AMyPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
     
     BindGoldComponent(nullptr);
     BindAbilitySystem(nullptr);
+    
+    if (IsValid(GameHUDWidget))
+    {
+        GameHUDWidget->RemoveFromParent();
+        GameHUDWidget = nullptr;
+    }
+    
     GetWorldTimerManager().ClearTimer(ReturnToMenuTimer);
 
     if (IsValid(GoldHUDWidget))
@@ -214,6 +228,11 @@ void AMyPlayerController::BindAbilitySystem(APawn* NewPawn)
     {
         CurrentAbilitySystem->OnDeath.AddUniqueDynamic(this, &AMyPlayerController::HandleDeath);
     }
+    
+    if (IsValid(GameHUDWidget))
+    {
+        GameHUDWidget->SetAbilitySystem(CurrentAbilitySystem.Get());
+    }
 }
 
 // Death
@@ -233,5 +252,8 @@ void AMyPlayerController::HandleDeath()
 
 void AMyPlayerController::ReturnToMenu()
 {
-    UGameplayStatics::OpenLevel(this, MenuLevelName);
+    if (MenuLevelName != NAME_None)
+    {
+        UGameplayStatics::OpenLevel(this, MenuLevelName);
+    }
 }

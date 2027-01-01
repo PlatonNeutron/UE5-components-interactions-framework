@@ -20,6 +20,7 @@ void USimpleAbilitySystemComponent::BeginPlay()
 		Attribute.CurrentValue = Pair.Value;
 		Attribute.Clamp();
 		Attributes.Add(Pair.Key, Attribute);
+		OnAttributeChanged.Broadcast(Pair.Key, 0.f, Attribute.CurrentValue);
 	}
 
 	for (const TSubclassOf<USimpleAbility>& AbilityClass : DefaultAbilities)
