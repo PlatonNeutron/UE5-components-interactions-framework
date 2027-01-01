@@ -12,6 +12,7 @@ class UInputAction;
 class UInputMappingContext;
 class USimpleAbilitySystemComponent;
 class UGameHUDWidget;
+class UInteractableComponent;
 
 UCLASS()
 class COMPONENTSINTERACTFW_API AMyPlayerController : public APlayerController
@@ -72,6 +73,9 @@ private:
 	void HandleGoldChanged(int32 NewGold);
 
 	void BindGoldComponent(APawn* NewPawn);
+	
+	UFUNCTION()
+	void HandleFocusChanged(UInteractableComponent* Interactable);
 	
 	//Abilities
 	TWeakObjectPtr<USimpleAbilitySystemComponent> CurrentAbilitySystem;

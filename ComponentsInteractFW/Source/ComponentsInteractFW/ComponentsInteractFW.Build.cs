@@ -16,6 +16,7 @@ public class ComponentsInteractFW : ModuleRules
 			"EnhancedInput",
 			"GameplayTags",
 			"SimpleAbilitySystem",
+			"InteractionFramework",
 			"AIModule",
 			"StateTreeModule",
 			"GameplayStateTreeModule",
@@ -26,7 +27,8 @@ public class ComponentsInteractFW : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
 			"Slate",
-			"SlateCore"
+			"SlateCore", 
+			"InteractionFramework"
 		});
 
 		PublicIncludePaths.AddRange(new string[] {

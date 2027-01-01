@@ -1,0 +1,11 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Interaction Framework",
+	"Category": "Gameplay",
+	"CanContainContent": false,
+	"Modules": [
+		{ "Name": "InteractionFramework", "Type": "Runtime", "LoadingPhase": "Default" }
+	]
+}

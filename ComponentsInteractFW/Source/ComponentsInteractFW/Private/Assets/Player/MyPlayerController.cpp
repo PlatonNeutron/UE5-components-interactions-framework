@@ -2,7 +2,7 @@
 #include "Assets/Player/UI/GoldHUDWidget.h"
 #include "Assets/Player/UI/InteractionHUDWidget.h"
 #include "Assets/Player/GoldComponent.h"
-#include "InteractorComponent.h"
+#include "Interactors/InteractorComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputMappingContext.h"
@@ -15,6 +15,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "TimerManager.h"
 #include "Assets/Player/UI/AttributeHUDWidget.h"
+#include "Interactables/InteractableComponent.h"
 
 // System
 // Initialising and Handling everything the PlayerController needs at the beginning of the game
@@ -56,11 +57,22 @@ void AMyPlayerController::BeginPlay()
     OnPossessedPawnChanged.AddUniqueDynamic(this, &AMyPlayerController::HandlePawnChanged);
 
     HandlePawnChanged(nullptr, GetPawn());
+    
+    if (UInteractorComponent* Interactor = FindComponentByClass<UInteractorComponent>())
+    {
+        Interactor->OnFocusChanged.AddUniqueDynamic(this, &AMyPlayerController::HandleFocusChanged);
+    }
+    HandleFocusChanged(nullptr);
 }
 
 // Handling everything the PlayerController should do at the end of the game
 void AMyPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+    if (UInteractorComponent* Interactor = FindComponentByClass<UInteractorComponent>())
+    {
+        Interactor->OnFocusChanged.RemoveDynamic(this, &AMyPlayerController::HandleFocusChanged);
+    }
+    
     // Removing the delegate for the changement of pawn 
     OnPossessedPawnChanged.RemoveDynamic(this, &AMyPlayerController::HandlePawnChanged);
     
@@ -146,6 +158,16 @@ void AMyPlayerController::HandlePawnChanged(APawn* PreviousPawn, APawn* NewPawn)
 {
     BindGoldComponent(NewPawn);
     BindAbilitySystem(NewPawn);
+}
+
+// Focus switch
+void AMyPlayerController::HandleFocusChanged(UInteractableComponent* Interactable)
+{
+    if (IsValid(InteractionHUDWidget))
+    {
+        InteractionHUDWidget->UpdateInteractionDisplay(
+            Interactable ? Interactable->InteractionText : FText::GetEmpty());
+    }
 }
 
 // Gold
